@@ -1,0 +1,11 @@
+{
+  "name": "aton-chain-list",
+  "private": true,
+  "type": "module",
+  "description": "The ATON Chain List: EVM networks ATON Wallet can add, each checked by an automated RPC probe.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
