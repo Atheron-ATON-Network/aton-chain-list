@@ -68,3 +68,8 @@ test("one wall-clock limit: an RPC that trickles bytes is cut at the limit, not 
   assert.ok(Date.now() - t0 < 1000);
   assert.equal(destroyed, true);
 });
+
+test("6to4 (2002::/16) and Teredo (2001::/32), which can carry a private IPv4 inside, are blocked (renders-2 22:26Z LOW)", () => {
+  for (const a of ["2002:a9fe:a9fe::1", "2002:7f00:1::", "2002:0a00:0001::1", "2001:0:4136:e378:8000:63bf:3fff:fdd2"]) assert.equal(isBlockedAddress(a), true, a);
+  for (const a of ["2001:4860:4860::8888", "2606:4700::1111"]) assert.equal(isBlockedAddress(a), false, a);
+});
