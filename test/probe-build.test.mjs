@@ -74,3 +74,23 @@ test("the envelope: canonical (sorted keys, no spaces), sha256 of the list bytes
   assert.equal(env, JSON.stringify({ expiresAt: "2026-12-20T22:00:00.000Z", issuedAt: "2026-12-13T22:00:00.000Z", keyId: "a", list: "chain-list.aton-chain.com", sha256: createHash("sha256").update(bytes).digest("hex"), v: 1, version: 4 }));
   assert.ok(Buffer.byteLength(env) <= 4096);
 });
+
+test("one run: the entries probed, folded and built; the list bytes are what the envelope hashes; the version moves up by one", async () => {
+  const { runOnce } = await import("../scripts/run.mjs");
+  const prev = { version: 6 };
+  const out = await runOnce({ entries: [MONAD, NEW], prevList: prev, prevProbes: null, rpc: fakeRpc({ ids: { "https://n.example": 9 } }), wait: noWait, now: "2026-12-13T22:00:00.000Z", keyId: "a" });
+  const list = JSON.parse(out.list.toString("utf8"));
+  assert.equal(list.version, 7);
+  assert.deepEqual(list.chains.map((c) => c.chainId), [143, 9]);
+  const probes = JSON.parse(out.probes.toString("utf8"));
+  assert.deepEqual(Object.keys(probes.chains).sort(), ["143", "9"]);
+  assert.equal(probes.chains["9"].rpcs[0].ok, true);
+  assert.equal(JSON.parse(out.envelope).sha256, createHash("sha256").update(out.list).digest("hex"));
+  assert.equal(JSON.parse(out.envelope).version, 7);
+});
+
+test("a first run starts at version 1", async () => {
+  const { runOnce } = await import("../scripts/run.mjs");
+  const out = await runOnce({ entries: [MONAD], prevList: null, prevProbes: null, rpc: fakeRpc(), wait: noWait, now: "2026-12-13T22:00:00.000Z", keyId: "a" });
+  assert.equal(JSON.parse(out.list.toString("utf8")).version, 1);
+});
