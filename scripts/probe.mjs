@@ -23,11 +23,63 @@ export async function probeAll(chains, rpc, wait, at = new Date().toISOString())
   return chains.map((c) => ({ chainId: c.chainId, at, rpcs: rows.filter((r) => r.chainId === c.chainId).map(({ url, ok, ms }) => ({ url, ok, ms })) }));
 }
 
-/** A JSON-RPC call over https with a 10 s limit: { result, ms }. */
-export async function jsonRpc(url, method) {
+/* SAFETY (security-ops-renders-2 22:20Z): the probe runs with the signing role and fetches URLs strangers submit. https only, never a
+   redirect, and never an address that is loopback, private, link-local (169.254.x: the task metadata endpoint), unique-local, CGNAT,
+   multicast or unspecified, checked on the address the socket actually connects to (the lookup below), so DNS rebinding cannot reach
+   one. A probe error is data (ok false), never echoed into the list. */
+import { BlockList, isIP } from "node:net";
+import { lookup as dnsLookup } from "node:dns";
+import { request } from "node:https";
+
+const BLOCKED = new BlockList();
+for (const [net, bits] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24],
+  ["192.168.0.0", 16], ["198.18.0.0", 15], ["224.0.0.0", 4], ["240.0.0.0", 4]]) BLOCKED.addSubnet(net, bits, "ipv4");
+for (const [net, bits] of [["::", 128], ["::1", 128], ["fe80::", 10], ["fc00::", 7], ["ff00::", 8], ["64:ff9b::", 96]]) BLOCKED.addSubnet(net, bits, "ipv6");
+
+/** Whether an address must never be probed (anything that is not an IP is refused too). */
+export function isBlockedAddress(ip) {
+  const v = isIP(ip);
+  if (v === 4) return BLOCKED.check(ip, "ipv4");
+  if (v !== 6) return true;
+  const mapped = ip.toLowerCase().match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+  return mapped ? BLOCKED.check(mapped[1], "ipv4") : BLOCKED.check(ip, "ipv6");
+}
+
+/** dns.lookup that refuses a name when ANY answer is a blocked address; used as the socket's own lookup, so the checked address is the one connected to. */
+export function safeLookup(host, opts, cb, resolve = dnsLookup) {
+  const o = typeof opts === "number" ? { family: opts } : { ...(opts ?? {}) };
+  resolve(host, { ...o, all: true }, (err, list) => {
+    if (err) return cb(err);
+    if (!list?.length || list.some((x) => isBlockedAddress(x.address))) return cb(Object.assign(new Error(`blocked address for ${host}`), { code: "EBLOCKED" }));
+    return o.all ? cb(null, list) : cb(null, list[0].address, list[0].family);
+  });
+}
+
+/** A redirect is refused, never followed. */
+export function refuseRedirect(status, location) {
+  if (status >= 300 && status < 400) throw new Error(`redirect refused (${status})`);
+}
+
+/** A JSON-RPC call over https with a 10 s limit and a 1 MB answer limit: { result, ms }. */
+export function jsonRpc(url, method) {
+  let u;
+  try { u = new URL(url); } catch { return Promise.reject(new Error("bad url")); }
+  if (u.protocol !== "https:") return Promise.reject(new Error("https only"));
+  const host = u.hostname.replace(/^\[|\]$/g, "");
+  if ((isIP(host) && isBlockedAddress(host)) || host === "localhost" || host.endsWith(".localhost")) return Promise.reject(new Error("blocked address"));
+  const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: [] });
   const t = performance.now();
-  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: [] }), redirect: "error", signal: AbortSignal.timeout(10_000) });
-  if (!r.ok) throw new Error(`${r.status}`);
-  const j = await r.json();
-  return { result: j.result, ms: performance.now() - t };
+  return new Promise((ok, fail) => {
+    const req = request(u, { method: "POST", lookup: safeLookup, timeout: 10_000, headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (res) => {
+      try { refuseRedirect(res.statusCode ?? 0, res.headers.location); } catch (e) { res.resume(); return fail(e); }
+      if ((res.statusCode ?? 0) < 200 || (res.statusCode ?? 0) >= 300) { res.resume(); return fail(new Error(`${res.statusCode}`)); }
+      const parts = []; let n = 0;
+      res.on("data", (c) => { n += c.length; if (n > 1_000_000) { req.destroy(new Error("answer too large")); } else parts.push(c); });
+      res.on("end", () => { try { ok({ result: JSON.parse(Buffer.concat(parts).toString("utf8")).result, ms: performance.now() - t }); } catch (e) { fail(e); } });
+      res.on("error", fail);
+    });
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", fail);
+    req.end(body);
+  });
 }
