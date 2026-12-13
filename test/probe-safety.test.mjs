@@ -42,3 +42,29 @@ test("a probe error is data: the run records ok false and ms null, no message", 
   assert.deepEqual(run[0].rpcs, [{ url: "https://x.example", ok: false, ms: null }]);
   assert.equal(JSON.stringify(run).includes("secret"), false);
 });
+
+test("IPv4-mapped and -compatible IPv6, in any spelling, are blocked (the reviewer 22:24Z MEDIUM)", async () => {
+  for (const a of ["::ffff:a9fe:a9fe", "::ffff:7f00:1", "::ffff:0a00:0001", "::ffff:0:0", "::a9fe:a9fe", "::7f00:1"]) assert.equal(isBlockedAddress(a), true, a);
+  await assert.rejects(jsonRpc("https://[::ffff:169.254.169.254]/", "eth_chainId"), /blocked/);
+  await assert.rejects(jsonRpc("https://[::ffff:a9fe:a9fe]/", "eth_chainId"), /blocked/);
+});
+
+test("one wall-clock limit: an RPC that trickles bytes is cut at the limit, not held by an idle timer (the reviewer 22:24Z LOW)", async () => {
+  const { EventEmitter } = await import("node:events");
+  let destroyed = false;
+  const trickle = (u, opts, onRes) => {
+    const req = new EventEmitter();
+    req.end = () => {
+      const res = new EventEmitter(); res.statusCode = 200; res.headers = {}; res.resume = () => {};
+      onRes(res);
+      const t = setInterval(() => res.emit("data", Buffer.from(" ")), 5);
+      req.destroy = (e) => { destroyed = true; clearInterval(t); req.emit("error", e ?? new Error("destroyed")); };
+    };
+    req.destroy = () => {};
+    return req;
+  };
+  const t0 = Date.now();
+  await assert.rejects(jsonRpc("https://rpc.example", "eth_chainId", { request: trickle, wallMs: 60 }), /timeout/);
+  assert.ok(Date.now() - t0 < 1000);
+  assert.equal(destroyed, true);
+});
