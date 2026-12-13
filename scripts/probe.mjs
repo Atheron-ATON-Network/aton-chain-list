@@ -25,7 +25,7 @@ export async function probeAll(chains, rpc, wait, at = new Date().toISOString())
 
 /* SAFETY (security-ops-renders-2 22:20Z): the probe runs with the signing role and fetches URLs strangers submit. https only, never a
    redirect, and never an address that is loopback, private, link-local (169.254.x: the task metadata endpoint), unique-local, CGNAT,
-   multicast or unspecified (IPv4-mapped and -compatible IPv6 refused whole, in any spelling), checked on the address the socket actually connects to (the lookup below), so DNS rebinding cannot reach
+   multicast or unspecified (IPv4-mapped and -compatible IPv6, 6to4 and Teredo refused whole, in any spelling), checked on the address the socket actually connects to (the lookup below), so DNS rebinding cannot reach
    one. A probe error is data (ok false), never echoed into the list. */
 import { BlockList, isIP } from "node:net";
 import { lookup as dnsLookup } from "node:dns";
@@ -35,7 +35,7 @@ import { request } from "node:https";
 const BLOCKED = new BlockList(), BLOCKED6 = new BlockList();
 for (const [net, bits] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24],
   ["192.168.0.0", 16], ["198.18.0.0", 15], ["224.0.0.0", 4], ["240.0.0.0", 4]]) BLOCKED.addSubnet(net, bits, "ipv4");
-for (const [net, bits] of [["::", 96], ["::ffff:0:0", 96], ["::1", 128], ["fe80::", 10], ["fc00::", 7], ["ff00::", 8], ["64:ff9b::", 96]]) BLOCKED6.addSubnet(net, bits, "ipv6");
+for (const [net, bits] of [["::", 96], ["::ffff:0:0", 96], ["::1", 128], ["fe80::", 10], ["fc00::", 7], ["ff00::", 8], ["64:ff9b::", 96], ["2002::", 16], ["2001::", 32]]) BLOCKED6.addSubnet(net, bits, "ipv6");
 
 /** Whether an address must never be probed (anything that is not an IP is refused too). */
 export function isBlockedAddress(ip) {
