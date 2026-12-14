@@ -36,3 +36,22 @@ test("the seed in chains/ passes", async () => {
   assert.deepEqual(checkAll(all), []);
   assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [143, 8453, 28667]);
 });
+
+// EVERY EVM NETWORK METAMASK SHIPS NATIVELY (Shawn via the coordinator 02:05Z): Ethereum, MetaMask's featured list (shared/constants/
+// network.ts FEATURED_RPCS, read 14 Dec) and its live test networks, each 'supported', test networks flagged so the wallet shows them only
+// under 'Show test networks'. Goerli and Linea Goerli are retired; MegaETH Testnet has no public RPC today, so it waits.
+const FEATURED = [1, 59144, 42161, 43114, 56, 10, 137, 324, 1329, 143, 999, 8453, 4326, 4217, 5042, 4663, 50];
+const TESTNETS = [11155111, 59141, 421614, 10143];
+test("the list carries every network MetaMask ships, supported, and flags its test networks", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const id of [...FEATURED, ...TESTNETS]) {
+    const e = JSON.parse(readFileSync(new URL(`../chains/${id}.json`, import.meta.url), "utf8"));
+    assert.equal(e.status, "supported", String(id));
+    assert.equal(e.testnet === true, TESTNETS.includes(id), `${id} testnet flag`);
+    assert.deepEqual(checkEntry(e, `${id}.json`), [], String(id));
+  }
+});
+test("testnet is an optional true flag, nothing else", () => {
+  assert.deepEqual(checkEntry({ ...good, testnet: true }, "28667.json"), []);
+  assert.ok(checkEntry({ ...good, testnet: "yes" }, "28667.json").length > 0);
+});
