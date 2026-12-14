@@ -34,17 +34,17 @@ test("the seed in chains/ passes", async () => {
   const dir = new URL("../chains/", import.meta.url);
   const all = readdirSync(dir).map((f) => ({ file: f, entry: JSON.parse(readFileSync(new URL(f, dir), "utf8")) }));
   assert.deepEqual(checkAll(all), []);
-  assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [1, 10, 50, 56, 137, 143, 324, 999, 1329, 2866, 4217, 4326, 4663, 5042, 8453, 10143, 28661, 28667, 42161, 43114, 59141, 59144, 421614, 11155111]);
+  assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [1, 143, 2866, 8453, 28661, 28667, 11155111]);
 });
 
-// EVERY EVM NETWORK METAMASK SHIPS NATIVELY (Shawn via the coordinator 02:05Z): Ethereum, MetaMask's featured list (shared/constants/
-// network.ts FEATURED_RPCS, read 14 Dec) and its live test networks, each 'supported', test networks flagged so the wallet shows them only
-// under 'Show test networks'. Goerli and Linea Goerli are retired; MegaETH Testnet has no public RPC today, so it waits.
-const FEATURED = [1, 59144, 42161, 43114, 56, 10, 137, 324, 1329, 143, 999, 8453, 4326, 4217, 5042, 4663, 50];
-const TESTNETS = [11155111, 59141, 421614, 10143];
-test("the list carries every network MetaMask ships, supported, and flags its test networks", async () => {
+// ETHEREUM AND SEPOLIA (Shawn via the coordinator 02:11Z + 02:12Z revisions: for now ONLY the three ATON networks, Base, Monad and
+// Ethereum mainnet usable; Sepolia under 'Show test networks'; nothing else added now. The list stays generic so more networks are
+// later just entries).
+const LIVE = [1, 143, 8453, 28667];
+const TESTNETS = [11155111];
+test("the list carries Ethereum, Base, Monad and ATON Lab as supported, and Sepolia flagged as a test network", async () => {
   const { readFileSync } = await import("node:fs");
-  for (const id of [...FEATURED, ...TESTNETS]) {
+  for (const id of [...LIVE, ...TESTNETS]) {
     const e = JSON.parse(readFileSync(new URL(`../chains/${id}.json`, import.meta.url), "utf8"));
     assert.equal(e.status, "supported", String(id));
     assert.equal(e.testnet === true, TESTNETS.includes(id), `${id} testnet flag`);
