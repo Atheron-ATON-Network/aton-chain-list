@@ -78,3 +78,13 @@ test("the repo lists ATON's Proving Grounds and mainnet as upcoming", async () =
     assert.deepEqual(checkEntry(e, `${id}.json`), []);
   }
 });
+
+// Never ONE public endpoint (Shawn 02:05Z; the reviewer 02:13Z LOW): every live entry carries at least two RPCs.
+test("every live entry carries at least two RPCs", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("../chains/", import.meta.url);
+  for (const f of readdirSync(dir)) {
+    const e = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+    if (e.status !== "upcoming") assert.ok(e.rpcUrls.length >= 2, `${f}: ${e.rpcUrls.length} RPC`);
+  }
+});
