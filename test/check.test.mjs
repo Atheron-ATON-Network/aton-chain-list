@@ -19,6 +19,8 @@ test("each rule refuses what breaks it", () => {
   assert.ok(bad({ status: "trusted" }));
   assert.ok(bad({ nativeCurrency: { name: "X", symbol: "X$", decimals: 18 } }));
   assert.ok(bad({ nativeCurrency: { name: "X", symbol: "XX", decimals: 6 } }));
+  assert.ok(!bad({ nativeCurrency: { name: "ATHR", symbol: "ATHR", decimals: 18, icon: "ipfs://bafkreidqnnj5dcdfhysdv5p57zlakscvrcjxhokh54bbwkq5sc3l2xarn4" } }), "a native icon on ATON Pin");
+  assert.ok(bad({ nativeCurrency: { name: "ATHR", symbol: "ATHR", decimals: 18, icon: "https://example.com/a.png" } }), "a native icon only by CIDv1");
   assert.ok(bad({ chainName: "<script>" }));
   assert.ok(bad({ extra: 1 }), "unknown field");
   assert.ok(bad({ submittedAt: "13/12/2026" }));

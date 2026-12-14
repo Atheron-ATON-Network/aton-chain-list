@@ -1,0 +1,75 @@
+{
+  "chainId": 28667,
+  "tokens": [
+    {
+      "address": "0xCC7EEBeB294593FD9D2AEAA3F3f38518Cc9Afcbe",
+      "name": "ATHR Wave 1",
+      "symbol": "ATHR-W1",
+      "decimals": 18,
+      "logo": "ipfs://bafkreiadiwpbvbkqkzqasz4cn6xahdcffbq22achavrlpw6bqlxm44ljz4"
+    },
+    {
+      "address": "0x423F1aADCe62a62858C4981Ab23b113F6D89D872",
+      "name": "ATHR Wave 2",
+      "symbol": "ATHR-W2",
+      "decimals": 18,
+      "logo": "ipfs://bafkreiexr4kl7m3n7icmk4bos43vhqy6kqhz2x5ravv2ne4lcooauntcku"
+    },
+    {
+      "address": "0x473771b04c32C90C723D559C9C30F13802F6Cb8B",
+      "name": "ATHR Wave 3",
+      "symbol": "ATHR-W3",
+      "decimals": 18,
+      "logo": "ipfs://bafkreieuvpsnltgsaiwgmdkmowzvm4seo7fqab74yztlf3q52dw5vv4u6i"
+    },
+    {
+      "address": "0x7A71bd4C0E2d3050D740ca7b305E43E51bfcD5dE",
+      "name": "ATHR Wave 4",
+      "symbol": "ATHR-W4",
+      "decimals": 18,
+      "logo": "ipfs://bafkreigr5veacoqvx7ukvg5htmvxjvq4oeoeswkere2jjpcryjuncjvkcy"
+    },
+    {
+      "address": "0x935dF1B646632d073A830DCb2D3Aa9d23000F83b",
+      "name": "ATHR Wave 5",
+      "symbol": "ATHR-W5",
+      "decimals": 18,
+      "logo": "ipfs://bafkreihwjut5thp5lrjm4z6cwn7ecskszdpmb3ida4dps6v4kh2oroazv4"
+    },
+    {
+      "address": "0xE3672cB7870AcFc898E7641274BD65DF4bb46aEd",
+      "name": "ATHR Wave 6",
+      "symbol": "ATHR-W6",
+      "decimals": 18,
+      "logo": "ipfs://bafkreic635e4mucqujrtvlhlrnilkzgrswj5flh4xhkzeq32nwya4gmtnm"
+    },
+    {
+      "address": "0x270eFF7B63b0f107aE5539f846e97E4932aE2dBb",
+      "name": "ATHR Wave 7",
+      "symbol": "ATHR-W7",
+      "decimals": 18,
+      "logo": "ipfs://bafkreife2hc5ignxh2jtwrol6y3sg5hueasq74tklpzmithytgax6b6dre"
+    },
+    {
+      "address": "0x770D50489774062d5b07bf2D497DCC82b58b2413",
+      "name": "ATHR Wave 8",
+      "symbol": "ATHR-W8",
+      "decimals": 18,
+      "logo": "ipfs://bafkreiagynefrshi6nbsloqhx2n27a72g3pi6pttksv7zorgjpahiz4ude"
+    },
+    {
+      "address": "0x280a3CFA551E13E9F7f973Cb3b0Db5C43B5BeEeB",
+      "name": "ATHR Wave 9",
+      "symbol": "ATHR-W9",
+      "decimals": 18,
+      "logo": "ipfs://bafkreie4wjaamou7vuuld2735cylrtdebetug5kae5ks6o3bqu4onc4o24"
+    },
+    {
+      "address": "0x0af5F964702724bCd7dFB293E97ddEa3bEDEA616",
+      "name": "ATHR Wave 10",
+      "symbol": "ATHR-W10",
+      "decimals": 18,
+      "logo": "ipfs://bafkreicxeuwq7snxe3cn3vozkvtmqkxlvlsquxsiapl6d4jpu5gyhmzhhu"
+    }
+  ]
+}
