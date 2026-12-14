@@ -9,8 +9,9 @@ const KEYS = new Set(["address", "name", "symbol", "decimals", "logo"]);
 const ADDR = /^0x[0-9a-fA-F]{40}$/;
 const NAME = /^[\p{L}\p{N} .()\-]{1,40}$/u;
 const SYMBOL = /^[A-Za-z0-9][A-Za-z0-9.-]{0,11}$/;
-/* an ATON Pin path: ipfs://<CIDv1 base32>/<name>/..., no '.' or '..' part */
-const LOGO = /^ipfs:\/\/(bafy[a-z2-7]{50,})((?:\/(?!\.\.?(?:\/|$))[A-Za-z0-9._-]+)*)$/;
+/* an ATON Pin path: ipfs://<CIDv1 base32, sha-256>[/<name>...], no '.' or '..' part; never the presale wave art root (site-design 09:23Z) */
+export const LOGO = /^ipfs:\/\/(b[a-z2-7]{58})((?:\/(?!\.\.?(?:\/|$))[A-Za-z0-9._-]+)*)$/;
+const WAVE_ART = "bafybeih7jir4qgwjngwbulpa3bhx5pjeip4ewllkswpetxjwrxoymkdvrq";
 
 /** Every rule a token file breaks, in words (empty: it passes). chains: chainId -> its chains/ entry. */
 export function checkTokenFile(e, file, chains) {
@@ -33,7 +34,7 @@ export function checkTokenFile(e, file, chains) {
     if (typeof t.name !== "string" || !NAME.test(t.name)) out.push(`${at}: name`);
     if (typeof t.symbol !== "string" || !SYMBOL.test(t.symbol)) out.push(`${at}: symbol`);
     if (!Number.isInteger(t.decimals) || t.decimals < 0 || t.decimals > 36) out.push(`${at}: decimals (0-36)`);
-    if (typeof t.logo !== "string" || !LOGO.test(t.logo)) out.push(`${at}: logo (ipfs://<CIDv1>/<path> on ATON Pin)`);
+    if (typeof t.logo !== "string" || !LOGO.test(t.logo) || t.logo.includes(WAVE_ART)) out.push(`${at}: logo (ipfs://<CIDv1>/<path> on ATON Pin)`);
   });
   return out;
 }

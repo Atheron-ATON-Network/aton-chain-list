@@ -1,7 +1,7 @@
 {
   "chainId": 28667,
   "chainName": "ATON Lab",
-  "nativeCurrency": { "name": "ATHR", "symbol": "ATHR", "decimals": 18 },
+  "nativeCurrency": { "name": "ATHR", "symbol": "ATHR", "decimals": 18, "icon": "ipfs://bafkreidqnnj5dcdfhysdv5p57zlakscvrcjxhokh54bbwkq5sc3l2xarn4" },
   "rpcUrls": ["https://rpc-lab.aton-chain.com/public"],
   "blockExplorerUrls": ["https://explorer.aton-chain.com/lab"],
   "infoUrl": "https://aton-chain.com/chain/networks/lab",

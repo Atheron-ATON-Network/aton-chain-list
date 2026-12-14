@@ -5,6 +5,8 @@ const KEYS = new Set(["chainId", "chainName", "nativeCurrency", "rpcUrls", "bloc
 const HTTPS = /^https:\/\/[a-z0-9.-]+(:[0-9]{2,5})?(\/[A-Za-z0-9._~/-]*)?$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const NAME = /^[\p{L}\p{N} .()\-]{2,60}$/u;
+/* the native coin's icon: one file on ATON Pin by its CIDv1 (raw leaves, sha-256), as the token list's */
+const ICON = /^ipfs:\/\/b[a-z2-7]{58}$/;
 
 /** Every rule an entry breaks, in words (empty: it passes). */
 export function checkEntry(e, file) {
@@ -15,7 +17,9 @@ export function checkEntry(e, file) {
   if (file !== `${e.chainId}.json`) out.push(`${file}: the file must be named ${e.chainId}.json`);
   if (typeof e.chainName !== "string" || !NAME.test(e.chainName)) out.push(`${file}: chainName`);
   const c = e.nativeCurrency;
-  if (!c || typeof c.name !== "string" || c.name.length < 1 || c.name.length > 40 || !/^[A-Za-z0-9]{2,8}$/.test(c.symbol ?? "") || c.decimals !== 18 || Object.keys(c).length !== 3)
+  const ck = c && typeof c === "object" ? Object.keys(c) : [];
+  if (!c || typeof c.name !== "string" || c.name.length < 1 || c.name.length > 40 || !/^[A-Za-z0-9]{2,8}$/.test(c.symbol ?? "") || c.decimals !== 18
+    || ck.some((k) => !["name", "symbol", "decimals", "icon"].includes(k)) || (c.icon !== undefined && !ICON.test(c.icon)))
     out.push(`${file}: nativeCurrency`);
   if (!Array.isArray(e.rpcUrls) || e.rpcUrls.length < 1 || e.rpcUrls.length > 8 || new Set(e.rpcUrls).size !== e.rpcUrls.length || !e.rpcUrls.every((u) => HTTPS.test(u)))
     out.push(`${file}: rpcUrls (1-8, https, no repeats)`);
