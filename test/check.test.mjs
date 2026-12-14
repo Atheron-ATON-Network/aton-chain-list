@@ -34,7 +34,7 @@ test("the seed in chains/ passes", async () => {
   const dir = new URL("../chains/", import.meta.url);
   const all = readdirSync(dir).map((f) => ({ file: f, entry: JSON.parse(readFileSync(new URL(f, dir), "utf8")) }));
   assert.deepEqual(checkAll(all), []);
-  assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [143, 8453, 28667]);
+  assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [1, 10, 50, 56, 137, 143, 324, 999, 1329, 4217, 4326, 4663, 5042, 8453, 10143, 28667, 42161, 43114, 59141, 59144, 421614, 11155111]);
 });
 
 // EVERY EVM NETWORK METAMASK SHIPS NATIVELY (Shawn via the coordinator 02:05Z): Ethereum, MetaMask's featured list (shared/constants/

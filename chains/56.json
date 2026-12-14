@@ -1,0 +1,22 @@
+{
+  "chainId": 56,
+  "chainName": "BNB Chain",
+  "nativeCurrency": {
+    "name": "BNB Chain Native Token",
+    "symbol": "BNB",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://bsc-dataseed1.bnbchain.org",
+    "https://bsc-dataseed2.bnbchain.org",
+    "https://bsc-dataseed3.bnbchain.org"
+  ],
+  "blockExplorerUrls": [
+    "https://bscscan.com",
+    "https://scan.codex.io/bnb"
+  ],
+  "infoUrl": "https://www.bnbchain.org/en",
+  "status": "supported",
+  "submittedAt": "2026-12-14",
+  "promotedAt": "2026-12-14"
+}

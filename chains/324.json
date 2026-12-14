@@ -1,0 +1,21 @@
+{
+  "chainId": 324,
+  "chainName": "zkSync Era",
+  "nativeCurrency": {
+    "name": "Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://mainnet.era.zksync.io",
+    "https://zksync.drpc.org"
+  ],
+  "blockExplorerUrls": [
+    "https://explorer.zksync.io",
+    "https://scan.codex.io/zksync"
+  ],
+  "infoUrl": "https://zksync.io",
+  "status": "supported",
+  "submittedAt": "2026-12-14",
+  "promotedAt": "2026-12-14"
+}

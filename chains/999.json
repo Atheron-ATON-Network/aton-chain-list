@@ -1,0 +1,19 @@
+{
+  "chainId": 999,
+  "chainName": "HyperEVM",
+  "nativeCurrency": {
+    "name": "HYPE",
+    "symbol": "HYPE",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://rpc.hyperliquid.xyz/evm"
+  ],
+  "blockExplorerUrls": [
+    "https://hyperevmscan.io"
+  ],
+  "infoUrl": "https://hyperliquid.xyz",
+  "status": "supported",
+  "submittedAt": "2026-12-14",
+  "promotedAt": "2026-12-14"
+}

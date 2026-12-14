@@ -1,7 +1,7 @@
 // The list's own checks (plan v1 §1), the same rules as schema.json, with no dependency: run on every pull request.
 import { readdirSync, readFileSync } from "node:fs";
 
-const KEYS = new Set(["chainId", "chainName", "nativeCurrency", "rpcUrls", "blockExplorerUrls", "infoUrl", "status", "submittedAt", "promotedAt"]);
+const KEYS = new Set(["chainId", "chainName", "nativeCurrency", "rpcUrls", "blockExplorerUrls", "infoUrl", "status", "submittedAt", "promotedAt", "testnet"]);
 const HTTPS = /^https:\/\/[a-z0-9.-]+(:[0-9]{2,5})?(\/[A-Za-z0-9._~/-]*)?$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const NAME = /^[\p{L}\p{N} .()\-]{2,60}$/u;
@@ -23,6 +23,7 @@ export function checkEntry(e, file) {
   if (e.infoUrl !== undefined && !HTTPS.test(e.infoUrl)) out.push(`${file}: infoUrl (https)`);
   if (!["probation", "supported", "removed"].includes(e.status)) out.push(`${file}: status`);
   if (typeof e.submittedAt !== "string" || !DATE.test(e.submittedAt)) out.push(`${file}: submittedAt (YYYY-MM-DD)`);
+  if (e.testnet !== undefined && e.testnet !== true) out.push(`${file}: testnet (true or absent)`);
   if (e.promotedAt !== undefined && (typeof e.promotedAt !== "string" || !DATE.test(e.promotedAt))) out.push(`${file}: promotedAt (YYYY-MM-DD)`);
   return out;
 }

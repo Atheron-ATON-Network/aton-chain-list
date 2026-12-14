@@ -1,0 +1,22 @@
+{
+  "chainId": 59144,
+  "chainName": "Linea",
+  "nativeCurrency": {
+    "name": "Linea Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://rpc.linea.build",
+    "https://linea-rpc.publicnode.com",
+    "https://api.blockvectra.com/v1/linea_mainnet/public"
+  ],
+  "blockExplorerUrls": [
+    "https://lineascan.build",
+    "https://explorer.linea.build"
+  ],
+  "infoUrl": "https://linea.build",
+  "status": "supported",
+  "submittedAt": "2026-12-14",
+  "promotedAt": "2026-12-14"
+}

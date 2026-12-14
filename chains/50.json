@@ -1,0 +1,22 @@
+{
+  "chainId": 50,
+  "chainName": "XDC Network",
+  "nativeCurrency": {
+    "name": "XinFin",
+    "symbol": "XDC",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://rpc.xdcrpc.com",
+    "https://erpc.xdcrpc.com",
+    "https://rpc.ankr.com/xdc"
+  ],
+  "blockExplorerUrls": [
+    "https://xdcscan.com",
+    "https://xdcscan.io"
+  ],
+  "infoUrl": "https://xinfin.org",
+  "status": "supported",
+  "submittedAt": "2026-12-14",
+  "promotedAt": "2026-12-14"
+}

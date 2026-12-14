@@ -1,0 +1,20 @@
+{
+  "chainId": 4217,
+  "chainName": "Tempo",
+  "nativeCurrency": {
+    "name": "No native currency",
+    "symbol": "USD",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://rpc.mainnet.tempo.xyz"
+  ],
+  "blockExplorerUrls": [
+    "https://explore.tempo.xyz",
+    "https://scan.codex.io/tempo"
+  ],
+  "infoUrl": "https://tempo.xyz",
+  "status": "supported",
+  "submittedAt": "2026-12-14",
+  "promotedAt": "2026-12-14"
+}
