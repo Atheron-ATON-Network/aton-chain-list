@@ -50,7 +50,7 @@
     },
     "rpcUrls": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "maxItems": 8,
       "uniqueItems": true,
       "items": {
@@ -73,6 +73,7 @@
     },
     "status": {
       "enum": [
+        "upcoming",
         "probation",
         "supported",
         "removed"
@@ -90,5 +91,33 @@
       "const": true,
       "description": "A test network: the wallet shows it only under 'Show test networks'."
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "upcoming"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rpcUrls": {
+            "maxItems": 0
+          },
+          "blockExplorerUrls": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rpcUrls": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
 }

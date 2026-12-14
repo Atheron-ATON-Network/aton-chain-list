@@ -1,0 +1,14 @@
+{
+  "chainId": 2866,
+  "chainName": "ATON One",
+  "nativeCurrency": {
+    "name": "ATHR",
+    "symbol": "ATHR",
+    "decimals": 18
+  },
+  "rpcUrls": [],
+  "blockExplorerUrls": [],
+  "infoUrl": "https://aton-chain.com/chain/networks",
+  "status": "upcoming",
+  "submittedAt": "2026-12-14"
+}
