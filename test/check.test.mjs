@@ -59,7 +59,7 @@ test("testnet is an optional true flag, nothing else", () => {
 // UPCOMING networks (Shawn via the coordinator 02:01Z): ATON's Proving Grounds and mainnet are listed before they open, greyed in the
 // wallet, never addable: an 'upcoming' entry carries NO RPC and no explorer (so no wallet can call or sign on it); it opens when the
 // signed list flips its status. A live entry still needs at least one RPC.
-const upcoming = { chainId: 28661, chainName: "Atheron Proving Grounds", nativeCurrency: { name: "ATHR", symbol: "ATHR", decimals: 18 },
+const upcoming = { chainId: 28661, chainName: "ATON Proving Grounds", nativeCurrency: { name: "ATHR", symbol: "ATHR", decimals: 18 },
   rpcUrls: [], blockExplorerUrls: [], status: "upcoming", submittedAt: "2026-12-14" };
 
 test("an upcoming entry passes with no RPC and no explorer", () => assert.deepEqual(checkEntry(upcoming, "28661.json"), []));
@@ -88,9 +88,11 @@ test("every live entry carries at least two RPCs", async () => {
     if (e.status !== "upcoming") assert.ok(e.rpcUrls.length >= 2, `${f}: ${e.rpcUrls.length} RPC`);
   }
 });
-test("the upcoming ATON networks carry their recorded names (chain-design 02:45Z: Shawn 12 Nov, PLAN-FACTS networks)", async () => {
-  const { readFileSync } = await import("node:fs");
+test("the ATON networks carry Shawn's final names (03:58Z ruling: ATON Lab, ATON Proving Grounds, ATON One; never 'Atheron ...')", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs");
   const name = (id) => JSON.parse(readFileSync(new URL(`../chains/${id}.json`, import.meta.url), "utf8")).chainName;
-  assert.equal(name(28661), "Atheron Proving Grounds");
-  assert.equal(name(2866), "Atheron One");
+  assert.equal(name(28667), "ATON Lab");
+  assert.equal(name(28661), "ATON Proving Grounds");
+  assert.equal(name(2866), "ATON One");
+  for (const f of readdirSync(new URL("../chains/", import.meta.url))) assert.doesNotMatch(readFileSync(new URL(`../chains/${f}`, import.meta.url), "utf8"), /Atheron/, f);
 });
