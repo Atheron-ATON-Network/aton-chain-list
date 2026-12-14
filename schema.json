@@ -4,23 +4,116 @@
   "title": "An ATON Chain List entry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["chainId", "chainName", "nativeCurrency", "rpcUrls", "blockExplorerUrls", "status", "submittedAt"],
+  "required": [
+    "chainId",
+    "chainName",
+    "nativeCurrency",
+    "rpcUrls",
+    "blockExplorerUrls",
+    "status",
+    "submittedAt"
+  ],
   "properties": {
-    "chainId": { "type": "integer", "minimum": 1, "maximum": 4503599627370476 },
-    "chainName": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[\\p{L}\\p{N} .()\\-]+$" },
+    "chainId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4503599627370476
+    },
+    "chainName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "pattern": "^[\\p{L}\\p{N} .()\\-]+$"
+    },
     "nativeCurrency": {
-      "type": "object", "additionalProperties": false, "required": ["name", "symbol", "decimals"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "symbol",
+        "decimals"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "symbol": { "type": "string", "pattern": "^[A-Za-z0-9]{2,8}$" },
-        "decimals": { "const": 18 }
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{2,8}$"
+        },
+        "decimals": {
+          "const": 18
+        }
       }
     },
-    "rpcUrls": { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "type": "string", "pattern": "^https://[a-z0-9.-]+(:[0-9]{2,5})?(/[A-Za-z0-9._~/-]*)?$" } },
-    "blockExplorerUrls": { "type": "array", "maxItems": 4, "uniqueItems": true, "items": { "type": "string", "pattern": "^https://[a-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$" } },
-    "infoUrl": { "type": "string", "pattern": "^https://[a-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$" },
-    "status": { "enum": ["probation", "supported", "removed"] },
-    "submittedAt": { "type": "string", "format": "date" },
-    "promotedAt": { "type": "string", "format": "date" }
-  }
+    "rpcUrls": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^https://[a-z0-9.-]+(:[0-9]{2,5})?(/[A-Za-z0-9._~/-]*)?$"
+      }
+    },
+    "blockExplorerUrls": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^https://[a-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$"
+      }
+    },
+    "infoUrl": {
+      "type": "string",
+      "pattern": "^https://[a-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$"
+    },
+    "status": {
+      "enum": [
+        "upcoming",
+        "probation",
+        "supported",
+        "removed"
+      ]
+    },
+    "submittedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "promotedAt": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "upcoming"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rpcUrls": {
+            "maxItems": 0
+          },
+          "blockExplorerUrls": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rpcUrls": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
 }
