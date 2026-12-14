@@ -34,7 +34,7 @@ test("the seed in chains/ passes", async () => {
   const dir = new URL("../chains/", import.meta.url);
   const all = readdirSync(dir).map((f) => ({ file: f, entry: JSON.parse(readFileSync(new URL(f, dir), "utf8")) }));
   assert.deepEqual(checkAll(all), []);
-  assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [143, 8453, 28667]);
+  assert.deepEqual(all.map((x) => x.entry.chainId).sort((a, b) => a - b), [143, 2866, 8453, 28661, 28667]);
 });
 
 // UPCOMING networks (Shawn via the coordinator 02:01Z): ATON's Proving Grounds and mainnet are listed before they open, greyed in the

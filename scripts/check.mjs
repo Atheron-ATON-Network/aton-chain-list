@@ -17,11 +17,13 @@ export function checkEntry(e, file) {
   const c = e.nativeCurrency;
   if (!c || typeof c.name !== "string" || c.name.length < 1 || c.name.length > 40 || !/^[A-Za-z0-9]{2,8}$/.test(c.symbol ?? "") || c.decimals !== 18 || Object.keys(c).length !== 3)
     out.push(`${file}: nativeCurrency`);
-  if (!Array.isArray(e.rpcUrls) || e.rpcUrls.length < 1 || e.rpcUrls.length > 8 || new Set(e.rpcUrls).size !== e.rpcUrls.length || !e.rpcUrls.every((u) => HTTPS.test(u)))
-    out.push(`${file}: rpcUrls (1-8, https, no repeats)`);
-  if (!Array.isArray(e.blockExplorerUrls) || e.blockExplorerUrls.length > 4 || !e.blockExplorerUrls.every((u) => HTTPS.test(u))) out.push(`${file}: blockExplorerUrls (https)`);
+  /* an upcoming network (not open yet) carries no RPC and no explorer, so no wallet can call or sign on it; a live one needs 1-8 RPCs */
+  const upcoming = e.status === "upcoming";
+  if (!Array.isArray(e.rpcUrls) || (upcoming ? e.rpcUrls.length !== 0 : e.rpcUrls.length < 1 || e.rpcUrls.length > 8) || new Set(e.rpcUrls).size !== e.rpcUrls.length || !e.rpcUrls.every((u) => HTTPS.test(u)))
+    out.push(upcoming ? `${file}: rpcUrls (none while upcoming)` : `${file}: rpcUrls (1-8, https, no repeats)`);
+  if (!Array.isArray(e.blockExplorerUrls) || e.blockExplorerUrls.length > (upcoming ? 0 : 4) || !e.blockExplorerUrls.every((u) => HTTPS.test(u))) out.push(upcoming ? `${file}: blockExplorerUrls (none while upcoming)` : `${file}: blockExplorerUrls (https)`);
   if (e.infoUrl !== undefined && !HTTPS.test(e.infoUrl)) out.push(`${file}: infoUrl (https)`);
-  if (!["probation", "supported", "removed"].includes(e.status)) out.push(`${file}: status`);
+  if (!["upcoming", "probation", "supported", "removed"].includes(e.status)) out.push(`${file}: status`);
   if (typeof e.submittedAt !== "string" || !DATE.test(e.submittedAt)) out.push(`${file}: submittedAt (YYYY-MM-DD)`);
   if (e.promotedAt !== undefined && (typeof e.promotedAt !== "string" || !DATE.test(e.promotedAt))) out.push(`${file}: promotedAt (YYYY-MM-DD)`);
   return out;
