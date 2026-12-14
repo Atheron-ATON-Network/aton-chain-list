@@ -7,7 +7,9 @@
     "decimals": 18
   },
   "rpcUrls": [
-    "https://evm-rpc.sei-apis.com"
+    "https://evm-rpc.sei-apis.com",
+    "https://sei-evm-rpc.publicnode.com",
+    "https://sei.drpc.org"
   ],
   "blockExplorerUrls": [
     "https://seiscan.io",

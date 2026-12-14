@@ -7,7 +7,8 @@
     "decimals": 18
   },
   "rpcUrls": [
-    "https://testnet-rpc.monad.xyz"
+    "https://testnet-rpc.monad.xyz",
+    "https://monad-testnet.drpc.org"
   ],
   "blockExplorerUrls": [
     "https://testnet.monadexplorer.com"

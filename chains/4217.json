@@ -7,7 +7,9 @@
     "decimals": 18
   },
   "rpcUrls": [
-    "https://rpc.mainnet.tempo.xyz"
+    "https://rpc.mainnet.tempo.xyz",
+    "https://rpc.tempo.xyz",
+    "https://tempo.drpc.org"
   ],
   "blockExplorerUrls": [
     "https://explore.tempo.xyz",
