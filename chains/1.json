@@ -7,9 +7,9 @@
     "decimals": 18
   },
   "rpcUrls": [
-    "https://cloudflare-eth.com",
     "https://ethereum-rpc.publicnode.com",
-    "https://mainnet.gateway.tenderly.co"
+    "https://mainnet.gateway.tenderly.co",
+    "https://eth.drpc.org"
   ],
   "blockExplorerUrls": [
     "https://etherscan.io",
