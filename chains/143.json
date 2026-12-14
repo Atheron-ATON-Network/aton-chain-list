@@ -1,9 +1,19 @@
 {
   "chainId": 143,
   "chainName": "Monad",
-  "nativeCurrency": { "name": "MON", "symbol": "MON", "decimals": 18 },
-  "rpcUrls": ["https://rpc.monad.xyz"],
-  "blockExplorerUrls": ["https://monadscan.com"],
+  "nativeCurrency": {
+    "name": "MON",
+    "symbol": "MON",
+    "decimals": 18
+  },
+  "rpcUrls": [
+    "https://rpc.monad.xyz",
+    "https://rpc1.monad.xyz",
+    "https://monad.drpc.org"
+  ],
+  "blockExplorerUrls": [
+    "https://monadscan.com"
+  ],
   "infoUrl": "https://monad.xyz",
   "status": "supported",
   "submittedAt": "2026-12-13",

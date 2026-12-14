@@ -1,0 +1,14 @@
+{
+  "chainId": 28661,
+  "chainName": "ATON Proving Grounds",
+  "nativeCurrency": {
+    "name": "ATHR",
+    "symbol": "ATHR",
+    "decimals": 18
+  },
+  "rpcUrls": [],
+  "blockExplorerUrls": [],
+  "infoUrl": "https://aton-chain.com/chain/networks",
+  "status": "upcoming",
+  "submittedAt": "2026-12-14"
+}
